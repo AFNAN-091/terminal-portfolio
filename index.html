@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Terminal Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive terminal-themed developer portfolio."
+    />
+    <meta name="theme-color" content="#0a100e" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a100e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-size='14' fill='%233dff9a'%3E$%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <canvas id="matrix" class="matrix" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <div id="screensaver" class="screensaver" hidden aria-hidden="true">
+      <div class="screensaver__card" id="screensaver-card">
+        <p class="screensaver__prompt">guest@portfolio:~$</p>
+        <p class="screensaver__text" id="screensaver-text">waiting for input_</p>
+      </div>
+      <p class="screensaver__hint">move or type to wake</p>
+    </div>
+
+    <main class="stage">
+      <header class="brand">
+        <p class="brand__mark" id="brand-name">Md. Saidur Rahman</p>
+        <div class="brand__meta">
+          <p class="brand__role" id="brand-role">Junior Data Engineer</p>
+          <p class="brand__avail" id="brand-avail">W3 Engineers Ltd.</p>
+        </div>
+      </header>
+
+      <section class="terminal terminal--boot" id="terminal" aria-label="Interactive portfolio terminal">
+        <div class="terminal__chrome" id="chrome">
+          <div class="terminal__dots">
+            <button type="button" class="dot dot--close" id="btn-close" title="Close" aria-label="Close window"></button>
+            <button type="button" class="dot dot--min" id="btn-min" title="Minimize" aria-label="Minimize window"></button>
+            <button type="button" class="dot dot--max" id="btn-max" title="Maximize" aria-label="Maximize window"></button>
+          </div>
+          <p class="terminal__title">
+            <span id="window-title">portfolio.sh</span>
+            <span class="terminal__online">● online</span>
+          </p>
+          <div class="terminal__menubar">
+            <button type="button" class="chrome-btn" id="btn-copy" title="Copy last output">copy</button>
+            <span class="menubar-item" title="Network">☁︎</span>
+            <span class="menubar-item" id="battery" title="Battery">🔋 100%</span>
+            <span class="terminal__status" id="clock">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="terminal__tabs" role="tablist" aria-label="Quick views">
+          <button type="button" class="tab is-active" data-tab-cmd="banner" role="tab" aria-selected="true">Shell</button>
+          <button type="button" class="tab" data-tab-cmd="about" role="tab">About</button>
+          <button type="button" class="tab" data-tab-cmd="experience" role="tab">Experience</button>
+          <button type="button" class="tab" data-tab-cmd="education" role="tab">Education</button>
+          <button type="button" class="tab" data-tab-cmd="projects" role="tab">Projects</button>
+          <button type="button" class="tab" data-tab-cmd="skills" role="tab">Skills</button>
+          <button type="button" class="tab" data-tab-cmd="contact" role="tab">Contact</button>
+        </div>
+
+        <div class="terminal__screen" id="screen" tabindex="0" role="log" aria-live="polite">
+          <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+          <div id="output" class="terminal__output"></div>
+          <form class="terminal__prompt" id="prompt-form" autocomplete="off">
+            <label class="prompt-line" for="command-input">
+              <span class="prompt-user" id="prompt-user">guest@portfolio</span>
+              <span class="prompt-sep">:</span>
+              <span class="prompt-path" id="prompt-path">~</span>
+              <span class="prompt-dollar">$</span>
+            </label>
+            <div class="input-wrap">
+              <span class="ghost" id="ghost" aria-hidden="true"></span>
+              <input
+                id="command-input"
+                name="command"
+                type="text"
+                spellcheck="false"
+                autocapitalize="off"
+                autocorrect="off"
+                aria-label="Type a terminal command"
+                aria-autocomplete="list"
+                aria-controls="suggest"
+              />
+              <span class="caret" aria-hidden="true"></span>
+              <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+            </div>
+          </form>
+        </div>
+
+        <div class="terminal__statusbar">
+          <span id="stat-cmds">cmds 0</span>
+          <span id="stat-xp" title="Explore commands to earn XP">xp 0</span>
+          <span id="stat-theme">theme phosphor</span>
+          <span id="stat-sound">sound off</span>
+          <span id="stat-uptime">uptime 00:00</span>
+        </div>
+
+        <footer class="terminal__hints">
+          <p>Quick launch</p>
+          <div class="hints" id="hints"></div>
+        </footer>
+      </section>
+
+      <p class="footnote">
+        Drag the title bar · tabs jump sections · <kbd>tip</kbd> · <kbd>weather</kbd> ·
+        <kbd>theme auto</kbd>
+      </p>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <div id="konami-hint" class="konami-hint" hidden>secret theme unlocked</div>
+
+    <dialog id="palette" class="palette">
+      <form method="dialog" id="palette-form" class="palette__form">
+        <p class="palette__label">Command palette</p>
+        <input
+          id="palette-input"
+          type="text"
+          placeholder="Type a command…"
+          spellcheck="false"
+          autocomplete="off"
+        />
+        <ul id="palette-list" class="palette__list"></ul>
+        <p class="palette__hint"><kbd>Enter</kbd> run · <kbd>Esc</kbd> close</p>
+      </form>
+    </dialog>
+
+    <dialog id="shortcuts" class="palette">
+      <div class="palette__form">
+        <p class="palette__label">Keyboard shortcuts</p>
+        <ul class="shortcut-list">
+          <li><kbd>Tab</kbd><span>Autocomplete</span></li>
+          <li><kbd>↑</kbd> <kbd>↓</kbd><span>Command history</span></li>
+          <li><kbd>Ctrl</kbd>+<kbd>K</kbd><span>Command palette</span></li>
+          <li><kbd>Ctrl</kbd>+<kbd>L</kbd><span>Clear screen</span></li>
+          <li><kbd>Ctrl</kbd>+<kbd>C</kbd><span>Cancel input</span></li>
+          <li><kbd>?</kbd><span>Open this help</span></li>
+          <li><kbd>Esc</kbd><span>Skip boot / close dialogs</span></li>
+          <li><kbd>1</kbd>–<kbd>9</kbd><span>Open project by number</span></li>
+          <li><kbd>↑↑↓↓←→←→BA</kbd><span>Secret theme</span></li>
+        </ul>
+        <form method="dialog">
+          <button class="hint" value="close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script src="js/content.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/extras.js"></script>
+    <script src="js/terminal.js"></script>
+  </body>
+</html>
