@@ -65,6 +65,8 @@ body {
   font-family: var(--font-mono);
   background: var(--bg-0);
   overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -991,8 +993,9 @@ kbd {
     max-width: 100%;
     min-height: auto;
     height: auto;
-    overflow-y: visible;
-    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
     padding: max(0.75rem, env(safe-area-inset-top))
       max(0.65rem, env(safe-area-inset-right))
       max(0.85rem, env(safe-area-inset-bottom))
@@ -1076,11 +1079,12 @@ kbd {
 
   .terminal__screen {
     flex: 1 1 auto;
-    min-height: min(58dvh, 520px);
+    min-height: auto;
     max-height: none;
     padding: 0.85rem 0.75rem 0.25rem;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
+    overflow-y: auto;
   }
 
   .terminal__output {
