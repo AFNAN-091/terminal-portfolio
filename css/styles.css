@@ -989,8 +989,9 @@ kbd {
   .stage {
     width: 100%;
     max-width: 100%;
-    min-height: 100dvh;
-    overflow-y: auto;
+    min-height: auto;
+    height: auto;
+    overflow-y: visible;
     -webkit-overflow-scrolling: touch;
     padding: max(0.75rem, env(safe-area-inset-top))
       max(0.65rem, env(safe-area-inset-right))
